@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BET 999 | Sports Center</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b10;color:white;font-family:Arial,sans-serif}
+header{background:#11151d;padding:18px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e5b900}
+.logo{font-size:30px;font-weight:bold;color:#ffd21a}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{background:#252b36;color:white;border:1px solid #555;padding:11px;border-radius:7px;cursor:pointer}
+button:hover{background:#ffd21a;color:black}
+main{max-width:1100px;margin:auto;padding:15px}
+.hero{background:linear-gradient(120deg,#29200a,#111722);padding:30px;border-radius:12px}
+.hero h1{color:#ffd21a;font-size:42px;margin:0}
+.notice{background:#33270b;padding:12px;margin:15px 0;border-left:4px solid gold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:20px 0}
+.sport{background:#171d27;padding:18px;text-align:center;border-radius:9px;cursor:pointer}
+.sport strong{display:block;font-size:27px}
+.panel{background:#171d27;border-radius:10px;margin-top:15px;overflow:hidden}
+.panel h2{padding:14px;color:#ffd21a;border-bottom:1px solid #444;margin:0}
+.match{padding:16px;border-bottom:1px solid #343943;display:flex;justify-content:space-between;gap:10px}
+.score{color:#ffd21a;font-weight:bold}
+small{color:#bbb}
+footer{text-align:center;color:#aaa;padding:30px}
+@media(max-width:600px){header{display:block}.logo{margin-bottom:12px}.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">♛ BET 999</div>
+<nav>
+<button onclick="show('সব')">হোম</button>
+<button onclick="show('ক্রিকেট')">🏏 ক্রিকেট</button>
+<button onclick="show('ফুটবল')">⚽ ফুটবল</button>
+<button onclick="show('বাস্কেটবল')">🏀 বাস্কেটবল</button>
+<button onclick="show('টেনিস')">🎾 টেনিস</button>
+<button onclick="show('অন্যান্য')">অন্যান্য</button>
+</nav>
+</header>
+<main>
+<section class="hero">
+<h1>BET 999</h1>
+<h2>ALL SPORTS CENTER</h2>
+<p>সব খেলার আপডেট এক জায়গায়</p>
+</section>
+<div class="notice">
+এটি একটি বিনামূল্যের ডেমো স্পোর্টস সাইট। এখানে বাস্তব বেটিং বা অর্থ লেনদেন নেই।
+</div>
+<div class="grid">
+<div class="sport" onclick="show('ক্রিকেট')"><strong>🏏</strong>ক্রিকেট</div>
+<div class="sport" onclick="show('ফুটবল')"><strong>⚽</strong>ফুটবল</div>
+<div class="sport" onclick="show('বাস্কেটবল')"><strong>🏀</strong>বাস্কেটবল</div>
+<div class="sport" onclick="show('টেনিস')"><strong>🎾</strong>টেনিস</div>
+<div class="sport" onclick="show('ভলিবল')"><strong>🏐</strong>ভলিবল</div>
+<div class="sport" onclick="show('অন্যান্য')"><strong>🏆</strong>অন্যান্য</div>
+</div>
+<section class="panel">
+<h2>🔴 MATCH CENTER — DEMO</h2>
+<div id="matches"></div>
+</section>
+</main>
+<footer>© 2026 BET 999 | Sports Demo Portal</footer>
+<script>
+const games=[
+{sport:"ক্রিকেট",teams:"বাংলাদেশ বনাম ভারত",score:"১২৫/৩"},
+{sport:"ফুটবল",teams:"ঢাকা বনাম চট্টগ্রাম",score:"১ - ০"},
+{sport:"বাস্কেটবল",teams:"লেকার্স বনাম ওয়ারিয়র্স",score:"৭৮ - ৭২"},
+{sport:"টেনিস",teams:"প্লেয়ার A বনাম প্লেয়ার B",score:"৬ - ৪"},
+{sport:"ভলিবল",teams:"টিম রেড বনাম টিম ব্লু",score:"২ - ১"}
+];
+function show(category){
+let list=games.filter(g=>category==="সব"||category==="অন্যান্য"?!category||category==="সব"||category==="অন্যান্য"?true:false:g.sport===category);
+if(category==="অন্যান্য")list=games.filter(g=>!["ক্রিকেট","ফুটবল","বাস্কেটবল","টেনিস"].includes(g.sport));
+document.getElementById("matches").innerHTML=list.map(g=>`<div class="match"><div><b>${g.teams}</b><br><small>${g.sport} • DEMO</small></div><div class="score">${g.score}</div></div>`).join("")||"<p style='padding:15px'>কোনো ডেমো ম্যাচ নেই।</p>";
+}
+show("সব");
+</script>
+</body>
+</html>
